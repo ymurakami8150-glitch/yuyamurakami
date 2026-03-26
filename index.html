@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>〇〇インドアゴルフ | 天候に左右されず快適なゴルフを</title>
+    <style>
+        :root {
+            --primary: #1a3b2b;
+            --accent: #b89b58;
+            --dark: #333333;
+            --light: #f8f9fa;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; color: var(--dark); line-height: 1.6; background: var(--light); }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; }
+        section { padding: 80px 20px; text-align: center; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { font-size: 2rem; margin-bottom: 40px; color: var(--primary); }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--accent); margin: 15px auto 0; }
+        
+        /* Header */
+        header { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 1000; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        nav ul { display: flex; gap: 20px; list-style: none; }
+        nav a:hover { color: var(--accent); }
+        
+        /* Buttons */
+        .btn { display: inline-block; padding: 15px 30px; background: var(--accent); color: var(--white); border-radius: 4px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn:hover { background: #a68a4a; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+        
+        /* Hero */
+        #hero { height: 100vh; background: linear-gradient(rgba(26,59,43,0.7), rgba(26,59,43,0.7)), #ccc; display: flex; align-items: center; justify-content: center; color: var(--white); padding-top: 60px; }
+        #hero h1 { font-size: 3rem; margin-bottom: 20px; }
+        #hero p { font-size: 1.2rem; margin-bottom: 30px; }
+        
+        /* Features */
+        .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .card { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .card-icon { font-size: 2rem; color: var(--accent); margin-bottom: 15px; }
+        
+        /* Gallery */
+        .gallery-grid { display: grid; gap: 15px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .img-placeholder { background: #ddd; height: 200px; display: flex; align-items: center; justify-content: center; color: #888; border-radius: 8px; }
+        
+        /* Plans */
+        .plan-card { position: relative; border: 2px solid transparent; }
+        .plan-card.recommended { border-color: var(--accent); }
+        .badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--white); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; }
+        .price { font-size: 2rem; font-weight: bold; color: var(--primary); margin: 20px 0; }
+        
+        /* Calendar */
+        #calendar-container table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--white); }
+        #calendar-container th, #calendar-container td { border: 1px solid #ddd; padding: 15px; text-align: center; }
+        #calendar-container th { background: var(--primary); color: var(--white); }
+        .holiday { color: red; background: #fff0f0; }
+        
+        /* Flow */
+        .flow-step { background: var(--white); padding: 20px; margin-bottom: 20px; border-radius: 8px; position: relative; }
+        .flow-step::before { content: '▼'; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); color: var(--accent); font-size: 1.2rem; }
+        .flow-step:last-child::before { display: none; }
+        
+        /* Access */
+        .map-placeholder { background: #e0e0e0; height: 300px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-top: 20px; }
+        
+        /* SNS */
+        .sns-links { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .sns-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: bold; transition: 0.3s; }
+        .sns-btn:hover { background: var(--accent); transform: scale(1.1); }
+        
+        /* Footer */
+        footer { background: var(--primary); color: var(--white); padding: 40px 20px; text-align: center; }
+        
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            #hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">〇〇インドアゴルフ</div>
+        <nav>
+            <ul>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#lessons">レッスン</a></li>
+                <li><a href="#pricing">料金</a></li>
+                <li><a href="#calendar">カレンダー</a></li>
+                <li><a href="#access">アクセス</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. Hero -->
+    <section id="hero">
+        <div class="container">
+            <h1>天候に左右されず、快適にゴルフを。</h1>
+            <p>初心者の練習から本格的なスイング改善まで。<br>通いやすいインドアゴルフスタジオ。</p>
+            <div style="display:flex; gap:15px; justify-content:center;">
+                <a href="#contact" class="btn">体験予約はこちら</a>
+                <a href="#pricing" class="btn btn-outline" style="background:var(--white)">料金を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Features -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">店舗の特徴</h2>
+            <div class="grid">
+                <div class="card"><div class="card-icon">🏠</div><h3>快適なインドア空間</h3><p>冷暖房完備で、一年中快適な環境で練習できます。</p></div>
+                <div class="card"><div class="card-icon">☀️</div><h3>天候に左右されない</h3><p>雨の日でも風の日でも、予定通りにクラブを振れます。</p></div>
+                <div class="card"><div class="card-icon">🔰</div><h3>初心者歓迎</h3><p>クラブの握り方から丁寧にサポートします。</p></div>
+                <div class="card"><div class="card-icon">🏌️</div><h3>プロのレッスン対応</h3><p>実績あるプロがあなたの課題を的確に分析・指導します。</p></div>
+                <div class="card"><div class="card-icon">💼</div><h3>仕事帰りに通いやすい</h3><p>駅近でレンタル品も充実。手ぶらで来店可能です。</p></div>
+                <div class="card"><div class="card-icon">📱</div><h3>予約制でスムーズ</h3><p>スマホから簡単予約。待ち時間なしで利用できます。</p></div>
+                <div class="card"><div class="card-icon">🖥️</div><h3>最新シミュレーター</h3><p>弾道やスピン量まで正確に計測できる設備を導入。</p></div>
+                <div class="card"><div class="card-icon">📹</div><h3>フォームチェック</h3><p>スイング動画の録画機能で客観的にフォームを確認できます。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Gallery -->
+    <section id="gallery" style="background:var(--white)">
+        <div class="container">
+            <h2 class="section-title">写真ギャラリー</h2>
+            <div class="gallery-grid">
+                <div><div class="img-placeholder">店舗内観(ダミー画像)</div><p style="margin-top:10px">洗練された清潔感のある空間</p></div>
+                <div><div class="img-placeholder">打席(ダミー画像)</div><p style="margin-top:10px">広々とした個室風の打席</p></div>
+                <div><div class="img-placeholder">レッスン風景(ダミー画像)</div><p style="margin-top:10px">マンツーマンでの丁寧な指導</p></div>
+                <div><div class="img-placeholder">受付・ラウンジ(ダミー画像)</div><p style="margin-top:10px">練習前後にくつろげるラウンジ</p></div>
+                <div><div class="img-placeholder">シミュレーター(ダミー画像)</div><p style="margin-top:10px">高精度な弾道測定器を完備</p></div>
+                <div><div class="img-placeholder">外観(ダミー画像)</div><p style="margin-top:10px">駅から近く通いやすい好立地</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Lessons -->
+    <section id="lessons">
+        <div class="container">
+            <h2 class="section-title">プロのレッスン紹介</h2>
+            <p style="margin-bottom:30px">初心者には基礎から丁寧に指導、経験者にはスイング改善やスコアアップ支援。<br>個別の課題に応じた的確なアドバイスをご提供します。</p>
+            <div class="grid" style="max-width:800px; margin:0 auto;">
+                <div class="card">
+                    <div class="img-placeholder" style="height:150px; width:150px; border-radius:50%; margin:0 auto 20px;">プロ写真</div>
+                    <h3>山田 太郎</h3>
+                    <p style="color:var(--accent); font-weight:bold; margin-bottom:10px">ヘッドコーチ</p>
+                    <p>【得意分野】飛距離アップ、スイング改造</p>
+                    <p style="margin-top:10px; font-size:0.9rem; color:var(--text-light)">「基本を大切にしながら、皆様の目標達成を全力でサポートします。」</p>
+                </div>
+            </div>
+            <a href="#contact" class="btn" style="margin-top:30px">レッスン予約はこちら</a>
+        </div>
+    </section>
+
+    <!-- 5. Pricing -->
+    <section id="pricing" style="background:var(--white)">
+        <div class="container">
+            <h2 class="section-title">料金プラン</h2>
+            <p style="margin-bottom:30px">入会金：11,000円</p>
+            <div class="grid">
+                <div class="card plan-card">
+                    <h3>月額ライト</h3>
+                    <div class="price">8,800円<span style="font-size:1rem">/月</span></div>
+                    <p>月2回まで利用可能<br>忙しい方に最適</p>
+                </div>
+                <div class="card plan-card recommended">
+                    <div class="badge">おすすめ</div>
+                    <h3>月額スタンダード</h3>
+                    <div class="price">13,200円<span style="font-size:1rem">/月</span></div>
+                    <p>月4回まで利用可能<br>定期的に通いたい方へ</p>
+                </div>
+                <div class="card plan-card">
+                    <h3>月額プレミアム</h3>
+                    <div class="price">19,800円<span style="font-size:1rem">/月</span></div>
+                    <p>通い放題プラン<br>本格的に上達したい方へ</p>
+                </div>
+            </div>
+            <div style="margin-top:40px">
+                <p>体験レッスン：3,300円</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Calendar -->
+    <section id="calendar">
+        <div class="container">
+            <h2 class="section-title">営業カレンダー</h2>
+            <p>※定休日：毎週月曜日</p>
+            <p>営業時間：平日 10:00～22:00 / 土日祝 9:00～20:00</p>
+            <div id="calendar-container" style="max-width:600px; margin:0 auto;"></div>
+            <p style="margin-top:15px; font-size:0.9rem; color:var(--text-light)">※最新情報はSNSをご確認ください</p>
+        </div>
+    </section>
+
+    <!-- 7. Join Flow -->
+    <section id="join" style="background:var(--white)">
+        <div class="container" style="max-width:600px;">
+            <h2 class="section-title">入会方法</h2>
+            <div class="flow-step">
+                <h3>1. WEBまたはLINEからお問い合わせ</h3>
+                <p>本サイトのフォーム、または公式LINEよりお問い合わせください。</p>
+            </div>
+            <div class="flow-step">
+                <h3>2. 体験予約</h3>
+                <p>ご希望の日時で体験レッスンや施設見学の予約を取ります。</p>
+            </div>
+            <div class="flow-step">
+                <h3>3. ご来店・施設案内</h3>
+                <p>店舗にお越しいただき、施設のご案内と体験をお楽しみください。</p>
+            </div>
+            <div class="flow-step">
+                <h3>4. お申し込み・利用開始</h3>
+                <p>プランにご納得いただけましたら、スマートフォンから簡単に入会手続きが可能です。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Access & 9. SNS -->
+    <section id="access">
+        <div class="container" style="max-width:800px;">
+            <h2 class="section-title">アクセス</h2>
+            <div style="text-align:left; background:var(--white); padding:30px; border-radius:8px;">
+                <p><strong>店舗名：</strong>〇〇インドアゴルフ</p>
+                <p><strong>住所：</strong>沖縄県那覇市○○ 1-2-3</p>
+                <p><strong>アクセス：</strong>ゆいレール○○駅 徒歩5分</p>
+                <p><strong>電話番号：</strong>098-000-0000</p>
+                <p><strong>営業時間：</strong>平日10:00～22:00 / 土日祝9:00～20:00</p>
+                <div class="map-placeholder">Google Map 埋め込みエリア (ダミー)</div>
+            </div>
+
+            <h3 style="margin-top:40px; color:var(--primary)">公式SNS</h3>
+            <div class="sns-links">
+                <a href="#" class="sns-btn">Ig</a>
+                <a href="#" class="sns-btn">X</a>
+                <a href="#" class="sns-btn" style="background:#06C755;">LINE</a>
+                <a href="#" class="sns-btn" style="background:#FF0000;">YT</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CTA -->
+    <section id="contact" style="background:var(--primary); color:var(--white);">
+        <div class="container">
+            <h2 style="font-size:2rem; margin-bottom:20px;">まずはお気軽に体験へお越しください</h2>
+            <p style="margin-bottom:40px;">クラブやシューズのレンタルも無料です。手ぶらでお越しいただけます。</p>
+            <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+                <a href="#" class="btn" style="background:var(--white); color:var(--primary);">お問い合わせはこちら</a>
+                <a href="#" class="btn">体験予約へ進む</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="margin-bottom:15px">〇〇インドアゴルフ</h3>
+            <p>〒900-0000 沖縄県那覇市○○ 1-2-3</p>
+            <p>TEL: 098-000-0000</p>
+            <p>営業時間: 平日10:00～22:00 / 土日祝9:00～20:00 (月曜定休)</p>
+            <p style="margin-top:30px; font-size:0.8rem;">&copy; 2024 〇〇インドアゴルフ All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // カレンダー生成ロジック
+            const container = document.getElementById('calendar-container');
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            let html = `<h3>${year}年 ${month + 1}月</h3>`;
+            html += '<table><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr><tr>';
+            
+            let dayCount = 1;
+            for (let i = 0; i < 7; i++) {
+                if (i < firstDay) {
+                    html += '<td></td>';
+                } else {
+                    let isHoliday = (i === 1);
+                    html += `<td class="${isHoliday ? 'holiday' : ''}">${dayCount}<br><span style="font-size:0.8rem">${isHoliday ? '休' : '〇'}</span></td>`;
+                    dayCount++;
+                }
+            }
+            html += '</tr>';
+            
+            while (dayCount <= daysInMonth) {
+                html += '<tr>';
+                for (let i = 0; i < 7; i++) {
+                    if (dayCount > daysInMonth) {
+                        html += '<td></td>';
+                    } else {
+                        let isHoliday = (i === 1);
+                        html += `<td class="${isHoliday ? 'holiday' : ''}">${dayCount}<br><span style="font-size:0.8rem">${isHoliday ? '休' : '〇'}</span></td>`;
+                        dayCount++;
+                    }
+                }
+                html += '</tr>';
+            }
+            html += '</table>';
+            
+            container.innerHTML = html;
+        });
+    </script>
+</body>
+</html>
